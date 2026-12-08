@@ -1,71 +1,203 @@
-# Python Multi-Client TCP Chat Application
+## Python Multi-Client TCP Chat Application
 
-## Project Overview
+## 1. Project Description
 
-This project is a multi-client chat application developed using Python. It uses TCP sockets to allow multiple users to communicate through a centralized server.
+The Python Multi-Client TCP Chat Application is a simple real-time messaging system that allows multiple users to communicate through a centralized server.
 
-## Features
+The application uses Python socket programming and the Transmission Control Protocol (TCP) to establish reliable communication between clients and a server.
+
+The server manages incoming connections, receives messages, and broadcasts them to connected users. Multiple clients can connect simultaneously and exchange messages in real time.
+
+This project was developed as a Networking Application Final Project to demonstrate fundamental computer networking concepts, including TCP communication, client-server architecture, socket programming, and multithreading.
+
+## 2. Features
 
 - TCP client-server communication.
-- Multiple clients can connect simultaneously.
-- Users can join with a username.
-- Messages are broadcast to all connected clients.
-- Users can leave the chat by typing `/quit`.
-- Multithreading allows the server to handle multiple clients concurrently.
+- Support for multiple simultaneous clients.
+- Username registration when connecting.
+- Real-time message broadcasting.
+- Separate threads for handling clients.
+- Notifications when users join or leave the chat.
+- Simple terminal-based interface.
+- `/quit` command to disconnect from the chat.
 
-## Technologies Used
+## 3. Technologies Used
 
-- Python 3
-- Socket programming
-- TCP protocol
-- Threading
-- Visual Studio Code
-- Git and GitHub
+- **Python 3.14.7** – Programming language.
+- **Socket** – Establishes TCP connections and handles communication.
+- **Threading** – Allows multiple clients to communicate simultaneously.
+- **Windows 11** – Development and testing environment.
+- **Visual Studio Code** – Code editor.
+- **Wireshark** – Used to capture and analyze TCP traffic.
+- **Git and GitHub** – Version control and project storage.
 
-## Network Configuration
+The application uses Python's built-in libraries and does not require external Python packages.
 
-| Component | Configuration |
+## 4. Project Structure
+
+```text
+NetworkChat/
+│
+├── server.py
+├── client.py
+├── README.md
+│
+└── Screenshots/
+    ├── chat-application-demo.png
+    └── tcp-chat-capture.pcapng.png
+```
+
+## 5. Network Configuration
+
+The application uses the following network configuration:
+
+| Setting | Value |
 |---|---|
 | Protocol | TCP |
-| IP Address | 127.0.0.1 |
-| Port | 5000 |
-| Server | Python server |
-| Clients | Multiple Python clients |
-| Architecture | Client-server |
+| IP Version | IPv4 |
+| Server IP | 127.0.0.1 |
+| Server Port | 5000 |
+| Network Interface | Loopback |
+| Architecture | Client-Server |
+| Tested Clients | 3 |
 
-## How to Run
+The IP address `127.0.0.1` represents localhost. This allows the server and clients to communicate on the same computer.
 
-### 1. Start the server
+No virtual machines, routers, or physical switches are required.
 
-```bash
+## 6. Requirements
+
+Before running the application, make sure you have:
+
+- Windows 11 or another operating system with Python support.
+- Python 3 installed.
+- A terminal or command prompt.
+- The project files downloaded or cloned from GitHub.
+
+To verify Python is installed, run:
+
+```powershell
+py --version
+```
+
+## 7. How to Run the Application
+
+### Step 1: Open the Project Folder
+
+Open PowerShell and navigate to the project directory:
+
+```powershell
+cd D:\NetworkChat
+```
+
+### Step 2: Start the Server
+
+Run the following command:
+
+```powershell
 py server.py
 ```
 
-### 2. Start a client
+The server should display a message similar to:
 
-Open another terminal and run:
+```text
+========================================
+       PYTHON CHAT SERVER
+========================================
+Server listening on 127.0.0.1:5000
+Waiting for clients...
+Press CTRL+C to stop the server.
+```
 
-```bash
+Keep the server terminal running.
+
+### Step 3: Start the First Client
+
+Open another PowerShell terminal, navigate to the project folder, and execute:
+
+```powershell
+cd D:\NetworkChat
 py client.py
 ```
 
-### 3. Connect additional clients
+Enter a username when prompted.
 
-Open additional terminals and run `py client.py` again. Enter a different username for each client.
+### Step 4: Start Additional Clients
 
-### 4. Leave the chat
+Open two more PowerShell terminals and execute the following command in each:
 
-Type `/quit` to disconnect a client.
+```powershell
+cd D:\NetworkChat
+py client.py
+```
 
-## Testing
+Enter a different username for each client.
 
-The application was tested with two simultaneous clients:
+Three clients can now communicate through the same server.
 
-- Alan
-- Maria
+### Step 5: Send Messages
 
-Both clients successfully connected to the server and exchanged messages.
+Type a message in any connected client terminal and press Enter.
 
-## Project Purpose
+The server distributes the message to the connected clients.
 
-The purpose of this project is to demonstrate TCP communication, socket programming, client-server architecture, and concurrent connections using Python.
+### Step 6: Disconnect
+
+To leave the chat, type:
+
+```text
+/quit
+```
+
+The client disconnects from the server.
+
+To stop the server, press `CTRL+C` in the server terminal.
+
+## 8. Testing
+
+The application was tested successfully with three simultaneous clients.
+
+The testing process verified:
+
+1. Successful server startup.
+2. Successful TCP connection establishment.
+3. Successful connection of three clients.
+4. Username registration.
+5. Message transmission between clients.
+6. Message broadcasting through the server.
+7. Client disconnection.
+
+Example test messages:
+
+**Alan:**
+```text
+Hello! This is my first TCP chat message.
+```
+
+**Maria:**
+```text
+Hello Alan! Can you see my message?
+```
+
+The application successfully distributed messages between connected users.
+
+## 9. Wireshark Packet Analysis
+
+Wireshark was used to inspect TCP traffic generated by the application.
+
+The following display filter can be used to identify traffic associated with the chat server:
+
+```text
+tcp.port == 5000
+```
+
+The packet capture can be used to examine TCP connection establishment, acknowledgments, and application data transmission.
+
+The application uses the local loopback interface, so communication occurs within the same computer.
+
+## 10. Screenshots
+
+The `Screenshots` folder contains visual evidence of the project.
+
+- `chat-application-demo.png` – Demonstration of the chat application.
+- `tcp-chat-capture.pcapng.png` – Wireshark packet capture screenshot.
